@@ -1,0 +1,68 @@
+test_01_empty_start (test_api.API.test_01_empty_start) ... 127.0.0.1 - - [08/Dec/2026 16:13:20] "GET /api/state HTTP/1.1" 200 -
+ok
+test_02_student_crud (test_api.API.test_02_student_crud) ... 127.0.0.1 - - [08/Dec/2026 16:13:21] "POST /api/students HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:21] "POST /api/students HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:21] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:21] "POST /api/delete HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:21] "GET /api/state HTTP/1.1" 200 -
+ok
+test_03_blank_name (test_api.API.test_03_blank_name) ... 127.0.0.1 - - [08/Dec/2026 16:13:22] "POST /api/students HTTP/1.1" 400 -
+127.0.0.1 - - [08/Dec/2026 16:13:22] "GET /api/state HTTP/1.1" 200 -
+ok
+test_04_duplicate_lesson (test_api.API.test_04_duplicate_lesson) ... 127.0.0.1 - - [08/Dec/2026 16:13:23] "POST /api/lessons HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:23] "POST /api/lessons HTTP/1.1" 409 -
+127.0.0.1 - - [08/Dec/2026 16:13:23] "GET /api/state HTTP/1.1" 200 -
+ok
+test_05_invalid_date (test_api.API.test_05_invalid_date) ... 127.0.0.1 - - [08/Dec/2026 16:13:23] "POST /api/lessons HTTP/1.1" 400 -
+ok
+test_06_invalid_time (test_api.API.test_06_invalid_time) ... 127.0.0.1 - - [08/Dec/2026 16:13:24] "POST /api/lessons HTTP/1.1" 400 -
+ok
+test_07_attendance_upsert (test_api.API.test_07_attendance_upsert) ... 127.0.0.1 - - [08/Dec/2026 16:13:24] "POST /api/students HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:24] "POST /api/lessons HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:24] "POST /api/attendance HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:24] "POST /api/attendance HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:24] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:24] "POST /api/attendance HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:24] "GET /api/state HTTP/1.1" 200 -
+ok
+test_08_atomic_invalid_batch (test_api.API.test_08_atomic_invalid_batch) ... 127.0.0.1 - - [08/Dec/2026 16:13:25] "POST /api/students HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:25] "POST /api/students HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:25] "POST /api/lessons HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:25] "POST /api/attendance HTTP/1.1" 400 -
+127.0.0.1 - - [08/Dec/2026 16:13:25] "GET /api/state HTTP/1.1" 200 -
+ok
+test_09_cascade (test_api.API.test_09_cascade) ... 127.0.0.1 - - [08/Dec/2026 16:13:25] "POST /api/students HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:25] "POST /api/lessons HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:25] "POST /api/attendance HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:25] "POST /api/delete HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:25] "GET /api/state HTTP/1.1" 200 -
+ok
+test_10_export (test_api.API.test_10_export) ... 127.0.0.1 - - [08/Dec/2026 16:13:26] "POST /api/students HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:26] "POST /api/students HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:26] "POST /api/lessons HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:26] "POST /api/attendance HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:26] "GET /api/export?lesson_id=1 HTTP/1.1" 200 -
+ok
+test_11_tasks (test_api.API.test_11_tasks) ... 127.0.0.1 - - [08/Dec/2026 16:13:27] "POST /api/tasks HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:27] "POST /api/tasks HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:27] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:27] "POST /api/delete HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:27] "GET /api/state HTTP/1.1" 200 -
+ok
+test_12_announcements (test_api.API.test_12_announcements) ... 127.0.0.1 - - [08/Dec/2026 16:13:27] "POST /api/announcements HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:27] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:27] "POST /api/announcements HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:27] "GET /api/state HTTP/1.1" 200 -
+ok
+test_13_persistence (test_api.API.test_13_persistence) ... 127.0.0.1 - - [08/Dec/2026 16:13:28] "POST /api/students HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:13:28] "GET /api/state HTTP/1.1" 200 -
+ok
+test_14_missing_id (test_api.API.test_14_missing_id) ... 127.0.0.1 - - [08/Dec/2026 16:13:29] "POST /api/delete HTTP/1.1" 404 -
+ok
+test_15_origin (test_api.API.test_15_origin) ... 127.0.0.1 - - [08/Dec/2026 16:13:29] "POST /api/students HTTP/1.1" 403 -
+ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 9.739s
+
+OK
